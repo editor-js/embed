@@ -362,18 +362,18 @@ describe('Services Regexps', () => {
       {
         source: 'https://twitter.com/codex_team/status/1202295536826630145',
         embed:
-          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145',
+          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145&features=eyJ0Zndfc2hvd19iaXJkd2F0Y2hfcGl2b3RzX2VuYWJsZWQiOnsiYnVja2V0Ijoib24iLCJ2ZXJzaW9uIjpudWxsfX0%3D',
       },
       {
         source:
           'https://twitter.com/codex_team/status/1202295536826630145?s=20&t=wrY8ei5GBjbbmNonrEm2kQ',
         embed:
-          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145',
+          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145&features=eyJ0Zndfc2hvd19iaXJkd2F0Y2hfcGl2b3RzX2VuYWJsZWQiOnsiYnVja2V0Ijoib24iLCJ2ZXJzaW9uIjpudWxsfX0%3D',
       },
       {
         source: 'https://x.com/codex_team/status/1202295536826630145',
         embed:
-          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145',
+          'https://platform.twitter.com/embed/Tweet.html?id=1202295536826630145&features=eyJ0Zndfc2hvd19iaXJkd2F0Y2hfcGl2b3RzX2VuYWJsZWQiOnsiYnVja2V0Ijoib24iLCJ2ZXJzaW9uIjpudWxsfX0%3D',
       },
     ];
 

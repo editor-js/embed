@@ -5,6 +5,29 @@ import type { ServiceConfig, ServicesConfigType } from './serviceConfig';
 import type { API , PatternPasteEventDetail } from '@editorjs/editorjs';
 
 /**
+ * Fits a Twitter iframe to its tweet. X posts the height of the card to the parent page when it is rendered or resized
+ *
+ * @param {MessageEvent} event - message from any iframe on the page
+ */
+const fitTweetHeight = (event: MessageEvent): void => {
+  const message = event.data?.['twttr.embed'];
+
+  if (event.origin !== 'https://platform.twitter.com' || message?.method !== 'twttr.private.resize') {
+    return;
+  }
+
+  const height = message.params?.[0]?.height;
+  const iframe = Array.from(document.querySelectorAll<HTMLIFrameElement>('iframe.embed-tool__content'))
+    .find(({ contentWindow }) => contentWindow === event.source);
+
+  if (iframe && height > 0) {
+    // Keeps Editor.js from reporting the new height as a user edit
+    iframe.dataset.mutationFree = 'true';
+    iframe.height = String(height);
+  }
+};
+
+/**
  * @description Embed Tool data
  */
 export interface EmbedData {
@@ -196,6 +219,11 @@ export default class Embed {
     template.innerHTML = html;
     (template.content.firstChild as HTMLElement).setAttribute('src', this.data.embed);
     (template.content.firstChild as HTMLElement).classList.add(this.CSS.content);
+
+    if (this.data.service === 'twitter') {
+      // Adding the same listener again does nothing, so there is one for all blocks
+      window.addEventListener('message', fitTweetHeight);
+    }
 
     const embedIsReady = this.embedIsReady(container);
 
