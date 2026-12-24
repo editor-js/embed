@@ -149,8 +149,9 @@ const SERVICES: ServicesConfigType = {
   },
   twitter: {
     regex: /^https?:\/\/(www\.)?(?:twitter\.com|x\.com)\/.+\/status\/(\d+)/,
+    // `features` is base64 of {"tfw_show_birdwatch_pivots_enabled":{"bucket":"on","version":null}}, which makes X show Community Notes
     embedUrl:
-      'https://platform.twitter.com/embed/Tweet.html?id=<%= remote_id %>',
+      'https://platform.twitter.com/embed/Tweet.html?id=<%= remote_id %>&features=eyJ0Zndfc2hvd19iaXJkd2F0Y2hfcGl2b3RzX2VuYWJsZWQiOnsiYnVja2V0Ijoib24iLCJ2ZXJzaW9uIjpudWxsfX0%3D',
     html: '<iframe width="600" height="600" style="margin: 0 auto;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>',
     height: 300,
     width: 600,
